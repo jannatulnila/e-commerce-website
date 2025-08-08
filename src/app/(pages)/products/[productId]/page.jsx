@@ -43,7 +43,6 @@ console.log("Category data:", category);
                 <Photos images={[product?.image, ...(product?.images ?? [])]} />
                 <Details product={product} category={category} brand={brand} />
 
-
             </section>
             <section>
                 {/*  review */}

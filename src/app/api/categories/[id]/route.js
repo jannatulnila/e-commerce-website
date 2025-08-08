@@ -12,7 +12,7 @@ export async function PATCH(request, { params }) {
     const body = await request.json();
     console.log("PATCH body:", body);
 
-    const { name, slug, imageBase64 } = body;
+    const { name, slug, image } = body; 
 
     if (!name || !slug) {
       return NextResponse.json({ error: "Name and slug are required." }, { status: 400 });
@@ -21,7 +21,7 @@ export async function PATCH(request, { params }) {
     const collection = await dbConnect(collectionNameObj.categoriesCollection);
 
     const updateFields = { name, slug };
-    if (imageBase64) updateFields.image = imageBase64;
+     if (image) updateFields.image = image; 
 
     const result = await collection.updateOne(
       { _id: new ObjectId(id) },
