@@ -1,5 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
+import Provider from "./provider";
+import NextAuthProvider from "./Providers/NextAuthProvider";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +28,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <NextAuthProvider>
+          <Toaster />
+          <Provider> {children} </Provider>
+        </NextAuthProvider>
+
+
       </body>
     </html>
   );
