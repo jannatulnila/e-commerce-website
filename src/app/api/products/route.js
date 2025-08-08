@@ -69,3 +69,24 @@ export async function GET(req) {
   }
 }
 
+// export async function GET(req, { params }) {
+//   try {
+//     const { productId } = params;
+
+//     if (!ObjectId.isValid(productId)) {
+//       return NextResponse.json({ error: "Invalid product ID" }, { status: 400 });
+//     }
+
+//     const collection = await dbConnect(collectionNameObj.productsCollection);
+//     const product = await collection.findOne({ _id: new ObjectId(productId) });
+
+//     if (!product) {
+//       return NextResponse.json({ error: "Product not found" }, { status: 404 });
+//     }
+
+//     return NextResponse.json(product);
+//   } catch (error) {
+//     console.error("GET /api/products/[productId] error:", error);
+//     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+//   }
+// }

@@ -5,7 +5,7 @@ import { Heart, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 
 export default async function Page({ params }) {
-  const { collectionsId } =  params;
+  const { collectionsId } = await params;
 
   if (!collectionsId) return null;
 

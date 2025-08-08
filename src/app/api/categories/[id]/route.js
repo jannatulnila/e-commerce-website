@@ -1,11 +1,6 @@
 import { NextResponse } from "next/server";
-
 import { ObjectId } from "mongodb";
-import { collectionNameObj, dbConnect } from "@/lib/mongodb";
-
-
-
-
+import  dbConnect, { collectionNameObj } from "@/lib/mongodb";
 
 export async function PATCH(request, { params }) {
   try {

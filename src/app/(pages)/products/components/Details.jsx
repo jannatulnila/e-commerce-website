@@ -6,6 +6,11 @@ import toast from 'react-hot-toast';
 
 
 export default function Details({ product, category, brand }) {
+     if (!category || !brand) {
+    // You can return a loading state, fallback UI, or null
+    return <div>Loading category or brand info...</div>;
+  }
+  console.log(category)
 
     return (
         <div className='w-full flex flex-col gap-3'>
