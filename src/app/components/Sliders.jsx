@@ -34,9 +34,13 @@ export default function FeaturedProductSlider({ products }) {
                 </Link>
                 <p className="text-gray-600 line-clamp-2">{product?.description}</p>
                 <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-4">
-                  <button className="bg-indigo-500 text-white px-5 py-2 rounded-xl text-sm">Buy Now</button>
-                  <AddToCart productId={product._id} type="large" />
-                  <FavoriteButton productId={product?._id}/>
+                  <Link href={`/checkout?type=buynow&productId=${product._id}`}>
+                    <button className="bg-indigo-500 text-white px-5 py-2 rounded-xl text-sm">Buy Now</button>
+                  </Link>
+                  <div className="flex px-2 py-2">
+                    <AddToCart productId={product._id} type="large" />
+                  </div>
+                  <FavoriteButton productId={product?._id} />
                 </div>
               </div>
 
@@ -48,7 +52,7 @@ export default function FeaturedProductSlider({ products }) {
                     alt="product"
                     className="h-60 sm:h-72 md:h-80 lg:h-[22rem] object-contain"
                   />
-                  </Link>
+                </Link>
               </div>
             </div>
           </div>

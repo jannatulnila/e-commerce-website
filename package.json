@@ -17,9 +17,11 @@
     "@heroui/react": "^2.8.1",
     "@mui/material": "^7.2.0",
     "@mui/styled-engine-sc": "^7.2.0",
+    "@stripe/stripe-js": "^1.29.0",
     "@tiptap/react": "^3.0.7",
     "@tiptap/starter-kit": "^3.0.7",
     "bcrypt": "^6.0.0",
+    "canvas-confetti": "^1.9.3",
     "draft-js": "^0.11.7",
     "formidable": "^3.5.4",
     "framer-motion": "^12.23.9",
@@ -33,9 +35,11 @@
     "react-hot-toast": "^2.5.2",
     "react-icons": "^5.5.0",
     "react-slick": "^0.30.3",
+    "react-stripe-js": "^1.1.5",
     "slate": "^0.117.2",
     "slate-react": "^0.117.4",
     "slick-carousel": "^1.8.1",
+    "stripe": "^18.5.0",
     "styled-components": "^6.1.19"
   },
   "devDependencies": {

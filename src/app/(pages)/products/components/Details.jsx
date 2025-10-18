@@ -31,9 +31,9 @@ export default function Details({ product, category, brand }) {
             <h1 className='text-gray-600 text-sm line-clamp-3 md:line-clamp-4'>{product?.shortDescription}</h1>
             <h1 className='text-green-500 text-lg font-bold'>${product?.salePrice}{" "} <span className='line-through text-gray-700 text-sm'>${product?.price}</span> </h1>
             <div className='flex flex-wrap items-center gap-5 '>
-                <Link href={"/"}>
-                    <button className='border rounded bg-black text-white p-1 text-semibold'>Buy Now</button>
-                </Link>
+                <Link href={`/checkout?type=buynow&productId=${product._id}`}>
+                    <button className="bg-indigo-500 text-white px-5 py-2 rounded-xl text-sm">Buy Now</button>
+                  </Link>
                 <Link href={"/"}>
                     <AddToCart productId={product._id}/>
                 </Link>

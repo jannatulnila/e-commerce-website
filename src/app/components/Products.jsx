@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import { MdAddShoppingCart } from "react-icons/md";
 
 export default function ProductsView({ products }) {
-   
+
 
     return (
         <section className="w-full flex justify-center">
@@ -42,8 +42,10 @@ export default function ProductsView({ products }) {
                                     <h1 className="text-xs text-gray-400">(0)</h1>
                                 </div>
                                 <div className="flex items-center gap-6">
-                                    <button className="flex bg-indigo-600 text-white px-5 py-2 rounded-lg text-xs">Buy Now</button>
-                                    <AddToCart productId={product._id}/>
+                                    <Link href={`/checkout?type=buynow&productId=${product._id}`}>
+                                                        <button className="bg-indigo-500 text-white px-5 py-2 rounded-xl text-sm">Buy Now</button>
+                                                      </Link>
+                                    <AddToCart productId={product._id} />
                                 </div>
                             </div>
                         })
@@ -131,3 +133,4 @@ export function AddToCart({ productId, type = "small" }) {
         </button>
     );
 }
+

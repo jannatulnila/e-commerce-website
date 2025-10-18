@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import SocialLogin from "./components/SocialLogin";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
     const router = useRouter();
@@ -30,7 +30,7 @@ export default function Page() {
                toast.error("Invalid email or password");
             }
 
-        } catch (error) {
+        } catch (error) {__
             toast.error("Invalid email or password");
         }
 

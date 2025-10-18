@@ -11,7 +11,7 @@
 // }
 
 // export default function dbConnect(collectionName) {
-//     const uri = process.env.MONGODB_URI
+//     const uri = process.env.NEXT_PUBLIC_MONGODB_URI
 //     const client = new MongoClient(uri, {
 //         serverApi: {
 //             version: ServerApiVersion.v1,
@@ -25,10 +25,10 @@
 
 import { MongoClient, ServerApiVersion } from "mongodb";
 
-const uri = process.env.MONGODB_URI;
+const uri = process.env.NEXT_PUBLIC_MONGODB_URI;
 const dbName = process.env.DB_NAME;
 
-if (!uri) throw new Error("Please add your MONGODB_URI environment variable");
+if (!uri) throw new Error("Please add your NEXT_PUBLIC_MONGODB_URI environment variable");
 if (!dbName) throw new Error("Please add your DB_NAME environment variable");
 
 const options = {
@@ -71,4 +71,5 @@ export const collectionNameObj = {
   collectiosCollection: "collections",
   adminsCollection: "admins",
   cartCollection: "carts",
+  ordersCollection: "orders",
 };

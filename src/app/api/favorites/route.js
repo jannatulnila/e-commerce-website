@@ -35,58 +35,47 @@ export async function DELETE(req) {
   return NextResponse.json({ success: true });
 }
 
-
-// export async function GET(req) {
-//   const session = await getServerSession(authOptions);
-//   if (!session) {
-//     return new Response("Unauthorized", { status: 401 });
-//   }
-
-//   try {
-//     const collection = await dbConnect(collectionNameObj.usersCollection);
-
-//     const user = await collection.findOne({ email: session.user.email });
-
-//     if (!user?.favorites || user.favorites.length === 0) {
-//       return Response.json([]);
-//     }
-
-//     const productsCollection = await dbConnect(collectionNameObj.productsCollection);
-    
-//     const favoriteProducts = await productsCollection("products")
-//       .find({ _id: { $in: user.favorites.map(id => new ObjectId(id)) } })
-//       .toArray();
-
-//     return Response.json(favoriteProducts);
-//   } catch (error) {
-//     console.error(error);
-//     return new Response("Error fetching favorites", { status: 500 });
-//   }
-// }
-
 export async function GET(req) {
   const session = await getServerSession(authOptions);
   if (!session) {
-    return new Response("Unauthorized", { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
+    // ✅ Await the db connection so you get the actual collection
     const usersCollection = await dbConnect(collectionNameObj.usersCollection);
     const productsCollection = await dbConnect(collectionNameObj.productsCollection);
 
     const user = await usersCollection.findOne({ email: session.user.email });
 
     if (!user?.favorites || user.favorites.length === 0) {
-      return Response.json([]);
+      return NextResponse.json([]);
     }
 
+    const favoriteIds = user.favorites
+      .filter(id => ObjectId.isValid(id))
+      .map(id => new ObjectId(id));
+
     const favoriteProducts = await productsCollection
-      .find({ _id: { $in: user.favorites.map(id => new ObjectId(id)) } })
+      .find({ _id: { $in: favoriteIds } })
       .toArray();
 
-    return Response.json(favoriteProducts);
+    const formattedFavorites = favoriteProducts.map(product => ({
+      ...product,
+      _id: product._id.toString(),
+    }));
+
+    return NextResponse.json(formattedFavorites);
   } catch (error) {
-    console.error(error);
-    return new Response("Error fetching favorites", { status: 500 });
+    console.error("Error fetching favorites:", error);
+    return NextResponse.json({ error: "Error fetching favorites" }, { status: 500 });
   }
 }
+
+
+
+
+
+
+
+
